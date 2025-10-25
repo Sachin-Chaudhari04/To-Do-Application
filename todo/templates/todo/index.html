@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> {{ request.user.username|title }} To-Do List</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      margin-bottom: 15px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    form {
+      display: flex;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 50px 0 0 50px;
+      outline: none;
+      background: #f1f1f1;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 0 50px 50px 0;
+      background: #ff6347;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    li span {
+      flex: 1;
+      margin-left: 10px;
+      font-size: 16px;
+    }
+    li.completed span {
+      text-decoration: line-through;
+      color: #999;
+    }
+    .delete {
+      margin-left: 10px;
+      color: red;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #999;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .circle.completed {
+      background: #ff6347;
+      border-color: #ff6347;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p>Welcome, {{ request.user.username|title }} | <a href="{% url 'logout' %}">Logout</a></p>
+    <h2>{{ request.user.username|title }} To-Do List </h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="task" placeholder="add your task here">
+      <button type="submit">Add</button>
+    </form>
+    <ul>
+      {% for task in tasks %}
+        <li class="{% if task.completed %}completed{% endif %}">
+          <a href="{% url 'toggle_task' task.id %}" class="circle {% if task.completed %}completed{% endif %}"></a>
+          <span>{{ task.title }}</span>
+          <a href="{% url 'delete_task' task.id %}" class="delete">×</a>
+        </li>
+      {% empty %}
+        <li>No tasks yet!</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html> 
